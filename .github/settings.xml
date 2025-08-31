@@ -1,0 +1,9 @@
+<settings>
+  <servers>
+    <server>
+      <id>github</id>
+      <username>github</username> <!-- Utilise 'github' comme nom d'utilisateur -->
+      <password>${{ secrets.GITHUB_TOKEN }}</password> <!-- Utilisation du token d'authentification GitHub -->
+    </server>
+  </servers>
+</settings>

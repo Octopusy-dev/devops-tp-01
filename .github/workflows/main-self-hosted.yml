@@ -1,0 +1,15 @@
+name: Check .NET Version
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  check-dotnet-version:
+    runs-on: self-hosted
+
+    steps:
+      - name: hostname
+        run: hostname

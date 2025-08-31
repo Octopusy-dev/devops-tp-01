@@ -1,0 +1,21 @@
+name: Notify Teams on Push
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send notification to Microsoft Teams
+        uses: Ilshidur/action-microsoft-teams@v1
+        with:
+          webhook-uri: https://teams.microsoft.com/l/channel/19%3Ac7db625b25e7460c9072930e926fad46%40thread.tacv2/DEVOPS?groupId=bf278ae1-9bd6-4697-8c86-de1ecaf27316&tenantId=7f4f3591-5f6c-4f7b-a1bd-0a2dd8831218
+          message: |
+                🚀 Nouveau push détecté !
+                - Auteur : ${{ github.actor }}
+                - Branche : ${{ github.ref }}
+                - [Voir le commit](${{ github.event.head_commit.url }})
+

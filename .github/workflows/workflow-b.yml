@@ -1,0 +1,11 @@
+name: Workflow B
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  do-something:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello from Workflow B"
